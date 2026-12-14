@@ -1,11 +1,5 @@
-const CACHE='kadikoy40-'+self.registration.scope+'-v1'
-const resources=['index.html','game.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(name=>new URL(name,self.registration.scope).href)
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(resources))))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
-self.addEventListener('fetch',e=>{
- let u=new URL(e.request.url)
- if(e.request.method!=='GET')return
- if(u.href===self.registration.scope)u=new URL(resources[0])
- if(!resources.includes(u.href))return
- e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match(u.href))))
-})
+const CACHE='xmobile-saha-v3';
+const FILES=['./','index.html','game.webmanifest','icon-180.png','icon-192.png','icon-512.png','xmobile.html'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{ if(e.request.method!=='GET') return; e.respondWith(fetch(e.request).then(r=>{ const cp=r.clone(); caches.open(CACHE).then(c=>c.put(e.request,cp)); return r; }).catch(()=>caches.match(e.request))); });
