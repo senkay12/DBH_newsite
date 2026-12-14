@@ -1,0 +1,1 @@
+{"name": "XMobile Saha · Çağlayan Rotası", "short_name": "XMobile Saha", "lang": "tr", "start_url": "./index.html", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#08182a", "theme_color": "#0b62a8", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
