@@ -1,0 +1,97 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba Hotels 2027 | Fiyat ve doluluk modeli</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;color:#153341;font:16px/1.5 "Segoe UI",Arial,sans-serif}main{max-width:1050px;margin:auto;padding:30px 20px}header{background:#102f40;color:white;padding:26px 30px;border-radius:12px 12px 0 0}header small{color:#8bd4c8;letter-spacing:2px;font-weight:700}h1,h2,p{margin:0 0 10px}h1{font-size:29px;letter-spacing:-.7px;margin-top:5px}h2{font-size:18px}p{font-size:14px}header p{color:#c8d9dd;margin:0}.row{display:flex;gap:22px;flex-wrap:wrap;background:white;padding:24px 28px}.row>div{flex:1;min-width:200px}.row strong{display:block;font-size:28px;letter-spacing:-.7px;color:#006a63;font-variant-numeric:tabular-nums}.row span,small{font-size:13px}.main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}section{background:white;padding:23px;border-radius:8px}label{display:block;font-size:13px;font-weight:600;margin-bottom:11px}input,select{display:block;border:1px solid #acbfc2;border-radius:5px;padding:8px;width:100%;font:16px Arial;color:#123844;background:#f9fbfc;margin-top:4px}input:invalid{border-color:#aa471a}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}button{border:1px solid #286b66;border-radius:6px;background:#fff;padding:9px 13px;color:#075b56;font-weight:600;cursor:pointer}button:hover{background:#e0efed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:10px 4px;border-bottom:1px solid #dde6e6;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#37515b}tr.focus{background:#dff2eb;font-weight:700}#note{margin:13px 0;padding:14px;background:#e4f3ee;color:#105b55;border-left:3px solid #007468}#note.loss{background:#fff1e7;color:#893712;border-color:#a64a17}.negative{color:#a64a17!important}footer{font-size:12px;color:#48606c;margin-top:14px}p.muted{color:#516975;font-size:13px}.full{grid-column:1/-1}
+@media(max-width:790px){main{padding:12px}.main{grid-template-columns:1fr}.row{gap:12px;padding:16px}.row>div{min-width:130px}.row strong{font-size:22px}h1{font-size:24px}section,header{padding:16px}td,th{font-size:12px}label{font-size:12px}}
+@media print{main{padding:0}.main{grid-template-columns:1fr 1fr}body{background:white}*{print-color-adjust:exact}button{display:none}section{padding:10px}header{padding:15px}.row{padding:12px}input,select{padding:4px}footer{font-size:10px}}
+
+#live{display:none}.ready #live{display:block}.ready #lite{display:none}#lite{border-radius:0;margin-bottom:12px}
+.case{display:none;margin-top:18px}#lite input{width:1px;height:1px;position:absolute;opacity:0}#lite label{display:inline-block;padding:10px 16px;border:1px solid #247363;margin:0 6px 6px 0;border-radius:6px;cursor:pointer}
+#lite input:checked+label,.primary{background:#006b63;color:white}#lite input:focus+label{outline:2px solid #b0782a}
+.primary:hover{background:#00544d}input[aria-invalid=true]{border-color:#a64a17;background:#fff6ee}input:focus,select:focus,button:focus-visible{outline:2px solid #408f87;outline-offset:1px}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}section,select,.main>section,.fields label{min-width:0}#error{color:#8d3417}#error:empty{display:none}.pick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.pick button{padding:7px 12px}.pick button.active{background:#006b63;color:white}
+strong,td{overflow-wrap:anywhere}button{font-size:14px}.row strong{font-variant-numeric:tabular-nums}
+@media(max-width:480px){main{padding:6px}section{padding:12px}.row>div{min-width:115px}.row>div:first-child{min-width:100%}.row strong{font-size:21px}.row>div:first-child strong{font-size:28px}.fields label{display:flex;flex-direction:column;justify-content:space-between}.fields input{min-width:0}td,th{padding:8px 2px}}
+@media print{#live .main{grid-template-columns:1fr 1fr}section,td,th{font-size:11px}.pick,.actions,#guide{display:none}.row>div{min-width:130px}.row strong{font-size:18px}}
+#i1:checked~.i1{display:block}#i3:checked~.i3{display:block}#i5:checked~.i5{display:block}#i10:checked~.i10{display:block}</style>
+<body><main><header><small>ALBA HOTELS &nbsp; / &nbsp; 2027</small><h1>Fiyat ve doluluk simülasyonu</h1><p>Hakan Ülgen için karar modeli &nbsp; · &nbsp; Örnek varsayımlar &nbsp; · &nbsp; 22 Aralık 2026</p></header><section id="lite"><h2>Hazır senaryolar</h2><p>Tam hesaplama bu görünümde etkin değil. Kendi rakamlarınızı girmek için dosyayı indirin ve Safari, Chrome veya Edge ile açın.</p><p class="muted">993 oda · 250 gün · %85 başlangıç doluluğu · 110 € fiyat · %15 komisyon · 40 € değişken maliyet · 30.000 € proje gideri</p><h3>Gecelik fiyat artışı</h3><input type="radio" name="incpick" id="i1" ><label for="i1">+1 €</label><input type="radio" name="incpick" id="i3" checked><label for="i3">+3 €</label><input type="radio" name="incpick" id="i5" ><label for="i5">+5 €</label><input type="radio" name="incpick" id="i10" ><label for="i10">+10 €</label><div class="case i1"><p>Gecelik fiyat <b>111 €</b> &nbsp; · &nbsp; Başa baş doluluğu <b>%83,89</b></p><table><thead><tr><th>Yeni doluluk</th><th>Ek katkı</th></tr></thead><tbody><tr class=""><td>%87</td><td class="">419.208 €</td></tr><tr class="focus"><td>%85</td><td class="">149.361 €</td></tr><tr class=""><td>%84</td><td class="">14.437 €</td></tr><tr class=""><td>%83</td><td class="negative">-120.487 €</td></tr><tr class=""><td>%82</td><td class="negative">-255.411 €</td></tr><tr class=""><td>%81</td><td class="negative">-390.335 €</td></tr><tr class=""><td>%80</td><td class="negative">-525.259 €</td></tr><tr class=""><td>%75</td><td class="negative">-1.199.878 €</td></tr></tbody></table></div><div class="case i3"><p>Gecelik fiyat <b>113 €</b> &nbsp; · &nbsp; Başa baş doluluğu <b>%81,35</b></p><table><thead><tr><th>Yeni doluluk</th><th>Ek katkı</th></tr></thead><tbody><tr class=""><td>%87</td><td class="">786.370 €</td></tr><tr class="focus"><td>%85</td><td class="">508.082 €</td></tr><tr class=""><td>%84</td><td class="">368.938 €</td></tr><tr class=""><td>%83</td><td class="">229.794 €</td></tr><tr class=""><td>%82</td><td class="">90.650 €</td></tr><tr class=""><td>%81</td><td class="negative">-48.495 €</td></tr><tr class=""><td>%80</td><td class="negative">-187.639 €</td></tr><tr class=""><td>%75</td><td class="negative">-883.359 €</td></tr></tbody></table></div><div class="case i5"><p>Gecelik fiyat <b>115 €</b> &nbsp; · &nbsp; Başa baş doluluğu <b>%78,95</b></p><table><thead><tr><th>Yeni doluluk</th><th>Ek katkı</th></tr></thead><tbody><tr class=""><td>%87</td><td class="">1.153.532 €</td></tr><tr class="focus"><td>%85</td><td class="">866.803 €</td></tr><tr class=""><td>%84</td><td class="">723.439 €</td></tr><tr class=""><td>%83</td><td class="">580.074 €</td></tr><tr class=""><td>%82</td><td class="">436.710 €</td></tr><tr class=""><td>%81</td><td class="">293.346 €</td></tr><tr class=""><td>%80</td><td class="">149.981 €</td></tr><tr class=""><td>%75</td><td class="negative">-566.841 €</td></tr></tbody></table></div><div class="case i10"><p>Gecelik fiyat <b>120 €</b> &nbsp; · &nbsp; Başa baş doluluğu <b>%73,54</b></p><table><thead><tr><th>Yeni doluluk</th><th>Ek katkı</th></tr></thead><tbody><tr class=""><td>%87</td><td class="">2.071.436 €</td></tr><tr class="focus"><td>%85</td><td class="">1.763.606 €</td></tr><tr class=""><td>%84</td><td class="">1.609.691 €</td></tr><tr class=""><td>%83</td><td class="">1.455.776 €</td></tr><tr class=""><td>%82</td><td class="">1.301.861 €</td></tr><tr class=""><td>%81</td><td class="">1.147.946 €</td></tr><tr class=""><td>%80</td><td class="">994.031 €</td></tr><tr class=""><td>%75</td><td class="">224.456 €</td></tr></tbody></table></div></section><div id="live">
+<div class="row" aria-live="polite"><div><span>Dönemlik ek katkı</span><strong id="delta"></strong></div><div><span>Başa baş doluluğu</span><strong id="br"></strong></div><div><span>Oda geliri farkı</span><strong id="revenue"></strong></div></div>
+<div class="main"><section><h2>Deneme kapsamı</h2><form id="form" novalidate>
+<label>Tesis<select id="hotel"><option value="993">Üç otel birlikte · 993 oda</option><option value="445">Alba Resort · 445 oda</option><option value="324">Alba Queen · 324 oda</option><option value="224">Alba Royal · 224 oda</option></select></label>
+<p class="muted" id="guide">Fiyat farkını veya yeni doluluğu değiştirin. Sonuçlar anında güncellenir. Ondalık için virgül veya nokta kullanabilirsiniz.</p>
+<div class="pick"><button type="button" data-value="1">+1 €</button><button type="button" data-value="3">+3 €</button><button type="button" data-value="5">+5 €</button><button type="button" data-value="10">+10 €</button></div>
+<div class="fields" id="fields"><label>Satışa açık oda<input id="rooms" type="text" inputmode="decimal" autocomplete="off" value="993"></label>
+<label>Açık gün<input id="days" type="text" inputmode="decimal" autocomplete="off" value="250"></label>
+<label>Mevcut fiyat (€)<input id="price" type="text" inputmode="decimal" autocomplete="off" value="110"></label>
+<label>Fiyat farkı (€)<input id="inc" type="text" inputmode="decimal" autocomplete="off" value="3"></label>
+<label>Mevcut doluluk (%)<input id="occ" type="text" inputmode="decimal" autocomplete="off" value="85"></label>
+<label>Yeni doluluk (%)<input id="newocc" type="text" inputmode="decimal" autocomplete="off" value="85"></label>
+<label>Mevcut komisyon (%)<input id="fee" type="text" inputmode="decimal" autocomplete="off" value="15"></label>
+<label>Yeni komisyon (%)<input id="newfee" type="text" inputmode="decimal" autocomplete="off" value="15"></label>
+<label>Mevcut maliyet (€ / gece)<input id="cost" type="text" inputmode="decimal" autocomplete="off" value="40"></label>
+<label>Yeni maliyet (€ / gece)<input id="newcost" type="text" inputmode="decimal" autocomplete="off" value="40"></label>
+<label class="full">Tek seferlik uygulama gideri (€)<input id="fixed" type="text" inputmode="decimal" autocomplete="off" value="30000"></label>
+</div><p role="alert" id="error"></p><p class="muted">Tesis seçimi yalnızca oda sayısını değiştirir. Açık günleri, maliyetleri ve uygulama giderini seçilen kapsam için ayrıca girin.</p>
+<div class="actions"><button type="submit" class="primary">Hesapla</button><button type="reset">Örneğe dön</button><button type="button" id="printbtn">Yazdır / PDF kaydet</button></div></form></section>
+<section><h2>Mevcut durum ve yeni fiyat</h2><table><thead><tr><th>Gösterge</th><th>Mevcut</th><th>Yeni</th></tr></thead><tbody id="results"></tbody></table><p id="note"></p>
+<h2>Doluluk değişirse</h2><p class="muted">Yeni fiyat sabitken seçtiğiniz doluluk çevresindeki sonuçlar.</p><table><thead><tr><th>Doluluk</th><th>Ek katkı</th><th>Fark / açık oda gecesi</th></tr></thead><tbody id="sensitivity"></tbody></table></section></div>
+</div><section><h2>Hesaplama ve sınırlar</h2><p>Dönem katkısı = oda sayısı × açık gün × doluluk × [gecelik fiyat × (1 − komisyon oranı) − dolu oda başına değişken maliyet]. Yeni durumun katkısından tek seferlik uygulama gideri de düşülür. Ek katkı, yeni ve mevcut dönem arasındaki farktır.</p><p>Doluluk yüzdesi ve komisyon oranı hesapta 100’e bölünür. Gecelik fiyatı vergi hariç ve komisyon öncesi girin. Her iki durumda aynı kapasite ve açık gün sayısı kullanılır. Model, sabit giderleri, finansmanı ve vergileri içermez. Hesaplar yuvarlanmamış değerlerle yapılır.</p><p class="muted">Örnek değerler Alba’nın gerçekleşmiş sonuçları veya tahmini değildir. Hesaplama bu tarayıcıda yapılır. Sayfayı yenilerseniz başlangıç değerleri geri gelir.</p></section>
+<footer>Kapasite kaynağı &nbsp; Alba Hotels · Resort 445, Queen 324, Royal 224 oda. Ayrıntılı kaynaklar eşlik eden raporun 9. sayfasındadır.</footer></main>
+<script>
+(function(){
+"use strict";
+
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d}),eur=(x,d=0)=>fmt(x,d)+' €',pct=x=>'%'+fmt(x,2);
+const inputs=Array.from($('fields').querySelectorAll('input'));
+const picks=Array.from(document.querySelectorAll('.pick button'));
+function numberOf(x){
+ let text=x.trim().replace(/[−–]/g,'-').replace(/[\s€%]/g,'');
+ if(/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(text))text=text.replace(/\./g,'');
+ else if(/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(text))text=text.replace(/,/g,'');
+ text=text.replace(',','.');
+ return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(text)?Number(text):NaN;
+}
+function calc(){
+ const nums=inputs.map(function(el){return numberOf(el.value)});
+ const [r,d,p,i,a,b,c,e,v,w,f]=nums,n=r*d,m=p*(1-c/100)-v,k=(p+i)*(1-e/100)-w,old=n*a/100*m,now=n*b/100*k-f,diff=now-old;
+ const caps=[Number($('hotel').value),365,1e9,1e9,100,100,100,100,1e9,1e9,1e9];
+ let msg='';
+ inputs.forEach(function(el,j){
+  let low=j<2?1:j===3?-p:0,high=caps[j],x=nums[j],bad=!Number.isFinite(x)||x<low||x>high||(j<2&&!Number.isInteger(x));
+  el.setAttribute('aria-invalid',String(bad));
+  if(bad&&!msg){
+    const name=el.parentElement.firstChild.textContent;
+    msg=j===3?'Fiyat farkını kontrol edin. Yeni fiyat sıfırın altında olamaz.':name+' için '+(j<2?'1 ile '+high+' arasında tam sayı':high===100?'0 ile 100 arasında bir değer':'sıfır veya pozitif bir sayı')+' girin.';
+  }
+ });
+ picks.forEach(function(el){el.classList.toggle('active',i===Number(el.getAttribute('data-value')))});
+ $('error').textContent=msg;
+ if(msg){
+  ['delta','br','revenue'].forEach(function(id){$(id).textContent='—'});
+  $('results').innerHTML='';$('sensitivity').innerHTML='';$('note').className='loss';$('note').textContent=msg;return false;
+ }
+ const be=(old+f)/(n*k)*100;
+ $('delta').textContent=eur(diff);$('delta').className=diff<0?'negative':'';
+ $('br').textContent=k<=0?'—':be>100?'%100 üzeri':be<=0?'%0,00':pct(be);
+ $('revenue').textContent=eur(n*(b*(p+i)-a*p)/100);
+ const row=([name,x,y])=>'<tr><td>'+name+'</td><td>'+x+'</td><td>'+y+'</td></tr>';
+ $('results').innerHTML=[['Gecelik fiyat',eur(p,2),eur(p+i,2)],['Dolu oda gecesi',fmt(n*a/100,1),fmt(n*b/100,1)],['Dolu gece katkısı',eur(m,2),eur(k,2)],['Dönem katkısı',eur(old),eur(now)]].map(row).join('');
+ $('note').className=diff<0?'loss':'';
+ $('note').textContent=k<=0?'Yeni fiyatın dolu oda başına katkısı sıfır veya negatif. Başa baş doluluğu bu durumda gösterilmez.':be>100?'Tam dolulukta bile mevcut dönem katkısına ulaşılamıyor.':be<=0?'Mevcut katkı ve uygulama giderinin toplamı sıfır veya altında. Yeni durumda başa baş için ek doluluk gerekmiyor.':Math.abs(b-be)<.005?'Seçilen doluluk başa baş düzeyinde.':'Yeni doluluk başa baş noktasının '+fmt(Math.abs(b-be),2)+' yüzde puan '+(b>be?'üzerinde.':'altında.');
+ $('sensitivity').innerHTML=[2,1,0,-1,-2,-3,-4].map(x=>b+x).filter(o=>o>=0&&o<=100).map(o=>{let z=n*o/100*k-f-old;return '<tr class="'+(o===b?'focus':'')+'"><td>'+pct(o)+'</td><td class="'+(z<0?'negative':'')+'">'+eur(z)+'</td><td>'+eur(z/n,2)+'</td></tr>'}).join('');
+}
+$('hotel').addEventListener('change',function(){$('rooms').value=this.value;calc()});
+picks.forEach(function(btn){btn.addEventListener('click',function(){$('inc').value=btn.getAttribute('data-value');calc()})});
+inputs.forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+$('form').addEventListener('reset',function(){setTimeout(calc,0)});
+$('form').addEventListener('submit',function(e){
+ e.preventDefault();calc();
+ const bad=$('fields').querySelector('[aria-invalid="true"]');
+ if(bad)bad.focus();else document.querySelector('.row').scrollIntoView({block:'start'});
+});
+$('printbtn').addEventListener('click',function(){window.print()});
+calc();
+document.body.classList.add('ready');
+
+})();
+</script></body></html>
