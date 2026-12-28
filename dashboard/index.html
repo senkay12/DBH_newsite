@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Cam şişe kola satışları</title>
+<meta name="claude:search" content="Hareketli satış panosu: en çok cam şişe kola satan 10 il, örnek verilerle; telefonda sabit alt çubuktan aylar arasında gezilir. İl seçilir, yıl ay ay oynatılır; fotoğraftan bir cam şişe yıllık hedefe göre dolar, kasa istifleri büyüyüp yer değiştirir. Animated sales dashboard, bottle fill gauge, province selector.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150f0d);--hero:light-dark(#ebe7e3,#211815);--ink:light-dark(#1d1210,#f6efea);--mute:light-dark(#675a54,#b9aaa2);--rule:light-dark(#d3cbc5,#443631);--red:light-dark(#cf1020,#ff5a5f);--c0:light-dark(#2c1511,#f3e6dc);--c1:light-dark(#86503d,#c58d75);--c2:light-dark(#c19a84,#855747);--c3:light-dark(#e4d5ca,#4b332b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:700}
+.mute{color:var(--mute)}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bad{color:var(--red)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{background:var(--hero)}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between}.top b{font-weight:700}
+#iller{display:flex;gap:6px;overflow-x:auto;margin:14px 0 0;padding:4px 4px 10px}
+#iller button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--rule);font-weight:500}
+#iller [aria-pressed=true]{background:var(--ink);color:var(--hero);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:1fr minmax(300px,390px) 1fr;grid-template-areas:"ad sise ay" "is sise ay";grid-template-rows:auto 1fr;gap:22px 32px;margin-top:14px}
+#ad{grid-area:ad;padding-top:22px}#is{grid-area:is}#sise{grid-area:sise;display:block;width:100%;height:auto;max-height:640px}#ay{grid-area:ay;align-self:end;padding-bottom:24px}
+h1{font-size:clamp(38px,4.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em}
+#kasa{font-size:clamp(30px,3.2vw,42px);font-weight:700;line-height:1.1;margin-top:18px}
+#is{border-top:2px solid var(--ink);padding-top:14px;align-self:start}
+#is b{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}
+#is.uyari{border-color:var(--red)}
+#sise text{font:500 15px Archivo,sans-serif;fill:var(--ink)}
+#sise .big{font-weight:800;font-size:30px}
+.ayust{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#oynat{min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--hero);font-weight:700;white-space:nowrap}
+#aylar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:190px}
+#aylar button{padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:13px;text-align:center}
+#aylar i{display:block;position:relative;border-radius:3px 3px 0 0;background:var(--ink);opacity:.2;transition:height .5s,opacity .3s}
+#aylar .on i{opacity:.75}#aylar .now i{opacity:1}#aylar .now{font-weight:800}
+@media(max-width:1020px){.stage{grid-template-columns:minmax(250px,1fr) 1fr;grid-template-areas:"sise ad" "sise is" "ay ay";grid-template-rows:auto 1fr auto}#ay{align-self:auto}#aylar{height:130px}}
+@media(max-width:560px){.stage{grid-template-columns:1fr;grid-template-areas:"ad" "sise" "is" "ay";grid-template-rows:none;gap:14px}#ad{padding-top:6px}#sise{max-height:430px}}
+</style>
+<section id="hero" class="band"><div class="in">
+<div class="top"><b>Cam şişe Coca-Cola satışları, 2026</b><span class="mute" id="kaynak">Örnek veri, gerçek satış rakamı değildir</span></div>
+<div id="iller" role="group" aria-label="İl seç"></div>
+<div class="stage">
+<div id="ad"><h1 id="il"></h1><p id="kasa"></p><p class="mute" id="alt"></p></div>
+<svg id="sise" viewBox="0 0 390 580" role="img" aria-label="Yıllık hedefe göre dolan cam şişe">
+<defs><clipPath id="ic"><path d="M149.7 32.1L150.2 41.9L146.9 51.7L151.0 61.4L150.8 71.2L150.4 81.0L149.7 90.8L148.9 100.6L146.9 110.3L145.2 120.1L142.6 129.9L139.3 139.7L135.0 149.5L132.3 159.3L128.7 169.0L125.0 178.8L121.5 188.6L117.8 198.4L115.8 208.2L115.6 218.0L115.4 227.7L113.9 237.5L112.8 247.3L111.7 257.1L110.6 266.9L110.0 276.7L109.7 286.4L109.5 296.2L109.5 306.0L109.5 315.8L108.4 325.6L109.1 335.3L110.0 345.1L111.0 354.9L111.5 364.7L113.7 374.5L115.0 384.3L116.3 394.0L116.3 403.8L118.4 413.6L119.5 423.4L120.4 433.2L120.6 443.0L120.0 452.7L118.2 462.5L116.0 472.3L113.4 482.1L111.5 491.9L108.2 501.7L108.2 511.4L106.7 521.2L108.7 531.0L110.4 540.8L260.8 540.8L261.9 531.0L262.8 521.2L262.6 511.4L261.0 501.7L259.5 491.9L256.9 482.1L254.1 472.3L252.1 462.5L250.2 452.7L249.5 443.0L249.5 433.2L250.4 423.4L251.5 413.6L252.8 403.8L254.1 394.0L255.4 384.3L256.5 374.5L257.8 364.7L259.1 354.9L260.4 345.1L262.3 335.3L261.7 325.6L260.6 315.8L260.8 306.0L260.8 296.2L260.8 286.4L260.4 276.7L259.5 266.9L258.7 257.1L257.8 247.3L256.3 237.5L254.7 227.7L254.3 218.0L254.1 208.2L251.3 198.4L248.4 188.6L245.2 178.8L241.7 169.0L237.8 159.3L234.1 149.5L230.6 139.7L227.1 129.9L224.7 120.1L222.3 110.3L220.6 100.6L219.7 90.8L219.3 81.0L218.9 71.2L218.2 61.4L222.1 51.7L219.1 41.9L219.5 32.1Z"/></clipPath><clipPath id="dal"><path id="sivi"/><rect x="95" y="538" width="180" height="30"/></clipPath></defs>
+<ellipse cx="185" cy="553" rx="86" ry="9" fill="#000" opacity=".2"/>
+<image href="bos.webp" x="103" y="6" width="164.1" height="550"/>
+<image href="dolu.webp" x="103" y="6" width="164.1" height="550" clip-path="url(#dal)"/>
+<g clip-path="url(#ic)"><path id="kopuk" fill="none" stroke="#e9c9a4" stroke-width="3.5" opacity=".85"/><g id="kabar" fill="#ffdcb8"></g></g>
+<g id="hedef"><path d="M238 142H284" stroke="var(--ink)" stroke-width="2"/><text x="290" y="138">Yıl hedefi</text><text x="290" y="157" id="hedefT"></text></g>
+<g id="plan"><path d="M108 0H284" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><text x="290" y="-1" style="fill:currentColor">Plan</text><text x="290" y="18" id="planT" style="fill:currentColor"></text></g>
+<g id="sev"><path d="M84 0H112" stroke="var(--ink)" stroke-width="3"/><text x="78" y="10" text-anchor="end" class="big" id="yuzde"></text></g>
+</svg>
+<div id="is" aria-live="polite"><b id="isB"></b><p id="isP"></p></div>
+<div id="ay"><div class="ayust"><p><b>Aylık satış</b><br><span class="mute" id="ayT"></span></p><button id="oynat"><span>Yılı </span>oynat</button></div><div id="aylar"></div></div>
+</div></div></section>
+
+<style>
+#istif{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:20px;align-items:end}
+#istif button{padding:8px 4px;text-align:left;border-top:3px solid transparent;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
+#istif [aria-pressed=true]{border-color:var(--ink)}
+.yig{display:flex;flex-wrap:wrap-reverse;gap:3px;margin-bottom:8px;align-content:flex-start}
+.yig i{width:calc(25% - 3px);aspect-ratio:1.45;border-radius:2px;background:linear-gradient(var(--c1) 24%,transparent 24% 40%,var(--c1) 40%);opacity:0;transform:translateY(-22px);transition:.35s}
+.yig i.on{opacity:1;transform:none}[aria-pressed=true] .yig i{background:linear-gradient(var(--c0) 24%,transparent 24% 40%,var(--c0) 40%)}
+#istif strong{font-size:15px;line-height:1.2}#istif span{font-size:14px}
+@media(max-width:820px){#istif{grid-template-columns:1fr;gap:2px}#istif button{display:grid;grid-template-columns:92px 1fr 108px;gap:0 10px;align-items:center;border-top:1px solid var(--rule);padding:9px 6px}#istif [aria-pressed=true]{background:var(--hero);border-color:var(--ink)}.yig{order:1;margin:0;flex-wrap:wrap}.yig i{width:19px;transform:translateX(-14px)}#istif strong{order:0}#istif span{order:2;text-align:right}}
+</style>
+<section class="band"><div class="in"><h2 id="istB"></h2><p class="mute" id="istT"></p><div id="istif"></div></div></section>
+
+<style>
+#kanal{background:var(--hero)}
+.kan{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px 56px;align-items:center}
+#kasaU{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;padding:16px;border-radius:14px;background:var(--bg);border:9px solid var(--c1)}
+#kasaU i{aspect-ratio:1;border-radius:50%;border:3px dotted var(--mute);box-shadow:inset 0 0 0 4px var(--bg);transition:background .4s,opacity .2s}
+#kanL{margin-top:16px}#kanL button{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;width:100%;min-height:54px;padding:0;text-align:left;border-top:1px solid var(--rule)}
+#kanL i{width:22px;height:22px;border-radius:50%;border:1px solid var(--mute)}#kanL b{font-size:22px}
+@media(max-width:720px){.kan{grid-template-columns:1fr}}
+</style>
+<section id="kanal" class="band"><div class="in kan"><div id="kasaU" aria-hidden="true"></div><div><h2 id="kanB"></h2><p class="mute">Bir kasada 24 şişe var. Her kapak, ildeki satışın 24'te biri.</p><div id="kanL"></div></div></div></section>
+
+<style>
+summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}textarea{width:100%;height:170px;font:16px/1.5 ui-monospace,monospace;color:inherit;background:var(--hero);border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0}
+#yukle{min-height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700}
+</style>
+<style>
+.ilk{display:none}#sise{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(max-height:520px) and (min-width:561px){#sise{max-height:86vh}}
+@media(max-width:560px){
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+#hero{padding-top:12px;padding-bottom:18px}.top{font-size:14px;line-height:1.35}
+#iller{margin:8px -16px 0;padding:4px 16px 8px;scrollbar-width:none;scroll-padding:0 16px}#iller::-webkit-scrollbar{display:none}
+.stage{margin-top:2px;gap:8px;grid-template-areas:"ad" "sise" "is"}
+#ad{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding:0}h1{font-size:34px}#kasa{font-size:23px;margin:0}#alt{width:100%;font-size:14px}
+#sise{height:clamp(300px,calc(100svh - 408px),460px);max-height:none;overflow:visible}
+#sise text{font-size:27px}#sise .big{font-size:46px}#hedef text{transform:translateY(-16px)}#hedef #hedefT{transform:translateY(-6px)}#planT{transform:translateY(11px)}
+#is{padding-top:10px}#is b{font-size:20px;margin-bottom:2px}
+#ay{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--rule);display:grid;grid-template-columns:86px 1fr;gap:4px 14px;align-items:center}
+.ayust{display:contents}.ayust p{grid-area:1/2;font-size:14px;line-height:1.2}.ayust p b,.ayust br{display:none}.ayust p span{color:var(--ink)}.ilk{display:inline}
+#oynat{grid-area:1/1/3/2;padding:0;height:56px;border-radius:28px;font-size:16px;text-transform:capitalize}#oynat span{display:none}
+#aylar{grid-area:2/2;height:66px;gap:3px;touch-action:pan-y}
+.yig{gap:2px}.yig i{width:14px}#istif button{min-height:48px;grid-template-columns:84px 1fr 104px}
+#kasaU{gap:7px;padding:12px;border-width:7px}
+h2{font-size:23px}
+}
+</style>
+<section class="band"><div class="in"><details><summary>Kendi verinizi yapıştırın</summary><p class="mute">Her satır bir il: ad, yıllık hedef ve 12 aylık satış. Değerler bin kasa, ayraç noktalı virgül veya sekme. En yüksek 10 il gösterilir. Veri yalnızca bu sayfada, tarayıcınızda işlenir.</p><textarea id="veri" aria-label="Satış verisi" spellcheck="false"></textarea><button id="yukle">Panoya uygula</button> <span id="hata" role="status"></span></details></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],AYU=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=(n,d=0)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d}),b=n=>f(n,n<20?1:0);
+const N=[5.5,5.5,6.5,7.5,9,11,13,12.5,10,8,6,5.5],T=[2,2,3,6,10,15,19,19,13,7,2.5,1.5];
+const KAN=['Lokanta ve kafe','Bakkal ve büfe','Otel','Market'];
+// ad, yıllık hedef (bin kasa), yıl başı ve sonu performansı, mevsim, kanal dağılımı (24 şişe), geride kalma notu
+const D=[['İstanbul',1800,1,1.04,N,[11,9,1,3]],['Ankara',640,.99,.96,N,[11,9,1,3]],['İzmir',580,1.02,1.03,N,[12,7,2,3]],['Antalya',540,.98,1.1,T,[8,5,9,2]],['Bursa',345,.97,.87,N,[10,10,1,3],'Boş şişe dönüşü %71. Boş kasa gelmeyince dolu kasa da çıkmıyor; önce iade rotalarına bak.'],['Adana',290,1,1.06,N,[14,8,0,2]],['Muğla',262,1.04,1.02,T,[8,5,9,2]],['Gaziantep',225,.98,.9,N,[13,8,0,3],'Lokantalarda sipariş sıklığı düştü. Önce son 30 gündür cam şişe almayan noktaları ziyaret et.'],['Konya',190,1,.99,N,[10,11,0,3]],['Mersin',182,1.01,1.03,N,[12,8,2,2]]];
+let S=D.map(([ad,h,a,z,p,k,not])=>({ad,h,k,not,plan:p.map(x=>h*x/100),s:p.map((x,i)=>h*x/100*(a+(z-a)*i/11+[.01,-.015,.005,.01,-.01][i%5]))}));
+let sec=3,m=11,saat=0,birim=50,kendi=false;
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches,top=(a,n)=>a.slice(0,n+1).reduce((x,y)=>x+y,0);
+let son=-1,lv=0,num=0,hiz=0,egim=0,ehiz=0;
+const geri=(x,n)=>top(x.s,n)/top(x.plan,n)<.95;
+
+function kur(){
+ const mx=Math.max(...S.map(x=>top(x.s,11)));birim=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,5000,20000].find(u=>mx/u<=40)||mx/40;
+ $('iller').innerHTML=S.map((x,i)=>`<button data-i="${i}">${esc(x.ad)}</button>`).join('');
+ $('istif').innerHTML=S.map((x,i)=>`<button data-i="${i}"><div class="yig" aria-hidden="true">${'<i></i>'.repeat(Math.max(1,Math.round(top(x.s,11)/birim)))}</div><strong>${esc(x.ad)}</strong><span></span></button>`).join('');
+ $('aylar').innerHTML=AY.map((a,i)=>`<button data-m="${i}" aria-label="${AYU[i]} sonuna git"><i></i><span>${a[0]}</span></button>`).join('');
+ $('kanal').hidden=kendi;ciz()
+}
+function ciz(){
+ const x=S[sec],c=top(x.s,m),p=top(x.plan,m),g=geri(x,m),fark=c-p;
+ $('il').textContent=x.ad;$('alt').textContent=`${m?'Ocak–'+AYU[m]:'Ocak'} toplamı, yaklaşık ${f(c*24/1000,1)} milyon şişe`;
+ $('hedefT').textContent=b(x.h)+' bin kasa';$('planT').textContent=b(p)+' bin kasa';
+ const pl=p/x.h;$('plan').style.display=pl>.89?'none':'';$('plan').setAttribute('transform',`translate(0 ${540-398*pl})`);$('plan').setAttribute('class',g?'bad':'');
+ $('is').className=g?'uyari':'';$('isB').className=g?'bad':'';
+ $('isB').textContent=g?`Planın ${b(-fark)} bin kasa gerisinde`:Math.abs(fark)<x.h*.005?'Plana uygun gidiyor':fark>0?`Planın ${b(fark)} bin kasa önünde`:`Plana yakın, ${b(-fark)} bin kasa eksik`;
+ $('isP').textContent=g?(x.not||'Sapmanın başladığı ayı aylık satıştan bul, o aydan incelemeye başla.'):'Müdahale gerektiren bir sapma yok.';
+ $('ayT').innerHTML=`<span class="ilk">${esc(x.ad)}, </span>${AYU[m]}: ${b(x.s[m])} bin kasa`;
+ const mx=Math.max(...x.s);[...$('aylar').children].forEach((e,i)=>{e.firstChild.style.height=x.s[i]/mx*82+'%';e.className=(i<=m?'on ':'')+(i===m?'now':'')});
+ for(const e of $('iller').children){const a=+e.dataset.i===sec;e.setAttribute('aria-pressed',a);if(a&&son!==sec){son=sec;const k=$('iller');k.scrollTo({left:e.offsetLeft-k.offsetLeft-(k.clientWidth-e.offsetWidth)/2,behavior:az?'auto':'smooth'})}}
+ const ks=[...$('istif').children],once=new Map(ks.map(e=>[e,e.getBoundingClientRect()]));
+ const sira=S.map((y,i)=>[top(y.s,m),i]).sort((a,z)=>z[0]-a[0]);
+ for(const e of ks){const i=+e.dataset.i,t=top(S[i].s,m),kt=e.querySelector('.yig').children,on=Math.max(1,Math.round(t/birim));
+  e.style.order=sira.findIndex(r=>r[1]===i);e.setAttribute('aria-pressed',i===sec);[...kt].forEach((q,j)=>{q.className=j<on?'on':''});
+  const sp=e.querySelector('span');sp.textContent=b(t)+' bin kasa';sp.className=geri(S[i],m)?'bad':'mute'}
+ if(!az)for(const e of ks){const r=e.getBoundingClientRect(),o=once.get(e),dx=o.left-r.left,dy=innerWidth>820?0:o.top-r.top;if(dx||dy)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:450,easing:'ease-out'})}
+ const tum=sira.reduce((a,r)=>a+r[0],0),yer=sira.findIndex(r=>r[1]===sec)+1,gs=S.filter(y=>geri(y,m)).length;
+ $('istB').textContent=`${x.ad} ${yer}. sırada, ${S.length} ilin satışında payı %${f(c/tum*100)}`;
+ $('istT').innerHTML=`Her kasa simgesi ${f(birim,birim<1?1:0)} bin kasa. ${gs?`<span class="bad">Kırmızı: planın %5'ten fazla gerisinde.</span>`:'Planın belirgin gerisinde il yok.'}`;
+ if(!kendi){const r=x.k.map((n,i)=>[n,i]).filter(q=>q[0]).sort((a,z)=>z[0]-a[0]);
+  $('kanB').textContent=`${x.ad}: en çok satan kanal ${KAN[r[0][1]].toLocaleLowerCase('tr')}`;
+  const cap=r.flatMap(([n],j)=>Array(n).fill(j));if(!$('kasaU').children.length)$('kasaU').innerHTML='<i></i>'.repeat(24);
+  [...$('kasaU').children].forEach((e,i)=>{e.style.background=`var(--c${cap[i]})`;e.dataset.k=cap[i];e.style.opacity=1});
+  $('kanL').innerHTML=r.map(([n,i],j)=>`<button data-k="${j}"><i style="background:var(--c${j})"></i><span>${KAN[i]}</span><b>${n} şişe</b></button>`).join('')}
+ if(az){lv=c/x.h;num=c;boya(0)}
+}
+const KB=Array.from({length:22},(_,i)=>({x:122+(i*47)%126,y:(i*83)%420,r:1.3+(i%4)*.8,v:.5+(i%5)*.22}));
+$('kabar').innerHTML=KB.map(k=>`<circle r="${k.r}" opacity=".6"/>`).join('');
+function dalga(y,t,a,k){let d='M100 580';for(let x=100;x<=270;x+=10)d+=`L${x} ${(y+Math.sin(x/24+t*k)*a+(x-185)*egim).toFixed(1)}`;return d+'L270 580Z'}
+function boya(t){
+ const y=Math.max(112,540-398*lv),a=2+Math.min(7,Math.abs(hiz)*500);
+ $('sivi').setAttribute('d',dalga(y,t,a,2.4));$('kopuk').setAttribute('d',dalga(y,t,a,2.4).replace('M100 580L','M').replace('L270 580Z',''));
+ [...$('kabar').children].forEach((c,i)=>{const k=KB[i];k.y-=k.v;if(538-k.y<0||k.y<y+6)k.y=538-(i*13)%60;c.setAttribute('cx',k.x+Math.sin(t*2+i)*2);c.setAttribute('cy',k.y);c.style.display=k.y>y+6?'':'none'});
+ $('sev').setAttribute('transform',`translate(0 ${y})`);$('yuzde').textContent='%'+f(lv*100);$('kasa').textContent=b(num)+' bin kasa'
+}
+function don(ms){
+ const x=S[sec],c=top(x.s,m),o=lv;lv+=(c/x.h-lv)*.07;num+=(c-num)*.09;hiz=lv-o;
+ ehiz+=(-egim*.03)-ehiz*.035;egim+=ehiz;boya(ms/1000);requestAnimationFrame(don)
+}
+const dur=()=>{clearInterval(saat);saat=0;$('oynat').innerHTML='<span>Yılı </span>oynat'};
+$('oynat').onclick=()=>{if(saat)return dur();if(m===11)m=0;ciz();$('oynat').textContent='Durdur';saat=setInterval(()=>{if(m<11){m++;ehiz+=.006;ciz()}if(m===11)dur()},850)};
+const secil=e=>{const q=e.target.closest('[data-i]');if(q){sec=+q.dataset.i;ehiz+=.03;ciz()}};
+$('iller').onclick=$('istif').onclick=secil;
+$('aylar').onclick=e=>{const q=e.target.closest('[data-m]');if(q){dur();m=+q.dataset.m;ehiz+=.015;ciz()}};
+// Telefonda: ay çubuklarında parmağı sürükle, şişeyi yana kaydırarak il değiştir
+$('aylar').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)return;const q=document.elementFromPoint(e.clientX,e.clientY)?.closest('#aylar [data-m]');if(q&&+q.dataset.m!==m){dur();m=+q.dataset.m;ehiz+=.01;ciz()}});
+let bx=null;$('sise').addEventListener('pointerdown',e=>{bx=e.clientX});
+$('sise').addEventListener('pointerup',e=>{const d=bx===null?0:e.clientX-bx;bx=null;if(Math.abs(d)>40){sec=(sec+(d<0?1:-1)+S.length)%S.length;ehiz-=Math.sign(d)*.035;ciz()}});
+$('sise').addEventListener('pointercancel',()=>{bx=null});
+const vur=k=>[...$('kasaU').children].forEach(e=>e.style.opacity=k==null||e.dataset.k===k?1:.18);
+for(const o of['pointerover','focusin','click'])$('kanL').addEventListener(o,e=>vur(e.target.closest('[data-k]')?.dataset.k));
+for(const o of['pointerleave','focusout'])$('kanL').addEventListener(o,()=>vur());
+$('veri').value=S.map(x=>[x.ad,x.h,...x.s.map(v=>f(v,1).replace(/\./g,''))].join(';')).join('\n');
+const say=v=>{v=v.trim();return v?Number(v.includes(',')?v.replace(/\./g,'').replace(',','.'):v):NaN};
+$('yukle').onclick=()=>{
+ const y=[];for(const [i,l] of $('veri').value.split('\n').entries()){if(!l.trim())continue;const p=l.split(/[;\t]/),n=p.slice(1,14).map(say);
+  if(n.length<13||n.some(v=>!isFinite(v)||v<0)||!n[0]||!n.slice(1).some(v=>v)){$('hata').textContent=`${i+1}. satır okunamadı: ad, hedef ve 12 ay gerekli.`;$('hata').className='bad';return}
+  y.push({ad:p[0].trim(),h:n[0],s:n.slice(1)})}
+ if(!y.length){$('hata').textContent='Veri yok.';return}
+ // Aylık plan verilmediği için hedef, tüm illerin ortak mevsim eğrisine göre aylara dağıtılır
+ const ay=AY.map((_,i)=>y.reduce((a,x)=>a+x.s[i],0)),tt=ay.reduce((a,v)=>a+v,0);
+ S=y.map(x=>({...x,plan:ay.map(v=>x.h*v/tt)})).sort((a,z)=>top(z.s,11)-top(a.s,11)).slice(0,10);
+ dur();kendi=true;sec=0;son=-1;m=11;$('hata').className='';$('hata').textContent='Uygulandı. Aylık plan, illerin ortak mevsim eğrisinden hesaplandı.';$('kaynak').textContent='Yapıştırdığınız veri';kur();scrollTo({top:0,behavior:az?'auto':'smooth'})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sec,m,v:$('veri').value}));
+const bas=d=>{if(d?.v){$('veri').value=d.v;if(!kendi&&d.sec<S.length){sec=d.sec;m=d.m}}kur();if(!az)requestAnimationFrame(don)};
+hot?.ready?hot.ready(bas):bas(hot?.data);
+}</script></body></html>
