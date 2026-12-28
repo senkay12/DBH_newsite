@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>DİMES karar platformu</title>
+<meta name="claude:search" content="FMCG karar destek platformu: satış elemanı, satış şefi, alan müdürü, bölge müdürü ve ülke müdürü için ayrı canlı panolar. 84 satış göstergesi, karar masası, senaryo ve kategori-ambalaj kırılımı; veriler rastlantısal benzetim. Decision intelligence, sales force dashboard, KPI cockpit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120f);--soft:light-dark(#f6f1ea,#231b17);--ink:light-dark(#26150f,#f7eee6);--mute:light-dark(#6b574c,#bfaea3);--rule:light-dark(#e2d8cd,#40342d);--bad:light-dark(#c3260f,#ff8168);--ok:light-dark(#2f7a26,#8fd07c);--mid:light-dark(#8f5c00,#f0bb52);--seat:#ff8a1f;--on:#2b1206;--seat2:#ffb469}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-seat="3"]{--seat:#93c83e;--on:#16260a;--seat2:#c0e283}[data-seat="2"]{--seat:#ffb08f;--on:#3a160a;--seat2:#ffd3c0}[data-seat="1"]{--seat:#9c1530;--on:#fff;--seat2:#c84a62}[data-seat="0"]{--seat:#3f1d4f;--on:#fff;--seat2:#7a4d8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3vw,40px) max(3vw,16px)}.in{max-width:1280px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(23px,2.2vw,29px);line-height:1.15;font-weight:800;letter-spacing:-.01em}h3{font-size:18px;line-height:1.3;font-weight:700}
+.mute{color:var(--mute)}.sm{font-size:14px}.bad{color:var(--bad)}.ok{color:var(--ok)}.mid{color:var(--mid)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid currentColor;background:none;font-weight:700}.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:14px;font-weight:600;color:var(--mute);vertical-align:bottom}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-seat="0">
+
+<style>
+#top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px max(3vw,16px)}
+#top b{font-size:19px;font-weight:800}#saat{display:flex;gap:10px;align-items:center;font-weight:600}
+#saat i{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:at 1.6s infinite}@keyframes at{50%{opacity:.25}}
+#koltuk{display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,16px);scrollbar-width:none}
+#koltuk a{flex:none;min-height:48px;display:flex;align-items:center;padding:0 18px;border-radius:14px 14px 0 0;text-decoration:none;color:var(--ink);font-weight:600}
+#koltuk a[aria-current]{background:var(--seat);color:var(--on);font-weight:800}
+#hero{background:var(--seat);color:var(--on)}#hero .mute{color:inherit;opacity:.86}
+#secim{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+select{min-height:44px;max-width:100%;padding:0 34px 0 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);font-size:16px;font-weight:600;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center,transparent}select option{color:#26150f;background:#fff}
+.hg{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.6fr);gap:28px 44px;align-items:start}
+.hs{display:flex;gap:22px;align-items:flex-end;margin-top:22px}.hs svg{flex:none;width:104px;height:170px}
+.big{white-space:nowrap;font-size:clamp(32px,3.2vw,44px);font-weight:800;line-height:1}
+#sahne{min-height:320px}#sahne svg{display:block;width:100%;height:auto}#sahne text{font-family:inherit}
+#akis{display:flex;gap:26px;overflow:hidden;white-space:nowrap;margin-top:20px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);font-size:15px}#akis span{flex:none}
+.sr{display:grid;grid-template-columns:minmax(96px,150px) 1fr 76px;gap:6px 12px}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+@media(max-width:560px){#secim{display:grid;grid-template-columns:1fr 1fr}#secim select{width:100%;font-size:15px;padding:0 28px 0 11px;text-overflow:ellipsis}#sahne{min-height:0}#sahne .gen svg{width:680px}.sr{grid-template-columns:1fr auto}.sr>:nth-child(2){grid-row:2;grid-column:1/-1}.dar td{padding:10px 5px;white-space:normal}.hs svg{width:84px;height:138px}}
+</style>
+<header><div id="top"><b>DİMES karar platformu</b><div id="saat" class="sm"><i></i><span id="saatT"></span><button class="btn sm" id="dur" style="min-height:36px;padding:0 14px">Durdur</button></div></div><nav id="koltuk" aria-label="Koltuklar"></nav></header>
+<section id="hero" class="band"><div class="in"><div id="secim"></div><div class="hg"><div id="sol"></div><div id="sahne"></div></div><div id="akis" aria-hidden="true"></div></div></section>
+<p class="sm mute" style="padding:10px max(3vw,16px);background:var(--soft)">Bütün satış, stok, alacak ve kişi bilgileri rastlantısal benzetimdir, DİMES verisi değildir. Ürün adları dimes.com.tr'den alındı; koli fiyatları, ambalaj eşleşmesi ve hedefler örnektir.</p>
+
+<style>
+#serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 26px}
+#serit button{border:0;border-top:2px solid var(--ink);background:none;padding:10px 0 0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}#serit b{display:block;font-size:27px;line-height:1.15;font-weight:800}#serit span{display:block;font-size:14px;line-height:1.35}
+</style>
+<section class="band" style="padding-bottom:0"><div class="in"><div id="serit"></div></div></section>
+
+<style>
+#karar{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:30px 48px;align-items:start}
+.kr{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 0;border-top:1px solid var(--rule)}.kr .v{font-size:23px;font-weight:800;text-align:right;line-height:1.15}
+.kr .tam{grid-column:1/-1}.kr p{max-width:66ch}.ops{display:grid;gap:2px;margin:8px 0}.ops label{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 92px;gap:10px;align-items:center;min-height:40px;font-size:15px}.ops i{display:block;height:9px;border-radius:3px;background:var(--seat)}.ops input{width:20px;height:20px;accent-color:var(--ink)}.ops b{text-align:right}
+.akt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gv{padding:14px 0;border-top:1px solid var(--rule)}.gv progress{width:100%;height:8px;accent-color:var(--ok)}
+#sen label{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-top:14px;font-weight:600}#sen input{grid-column:1/-1;width:100%;height:34px;accent-color:var(--ink)}
+.so{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;margin-top:14px;align-items:baseline}.so b{text-align:right}
+@media(max-width:900px){#karar{grid-template-columns:1fr}}
+@media(max-width:560px){.ops label{grid-template-columns:22px minmax(0,1fr) 88px}.ops label span+span{display:none}.kr{grid-template-columns:1fr}.kr .v{text-align:left}}
+</style>
+<section class="band"><div class="in" id="karar"><div><h2 id="kB"></h2><p class="mute" id="kA"></p><div id="kL"></div></div><div><div id="gorev"></div><div id="sen"></div></div></div></section>
+
+<style>
+#kir{background:var(--soft)}.bas{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+#mat td{padding:4px}#mat button{width:100%;min-height:52px;border:0;border-radius:8px;padding:4px 10px;text-align:right;font-weight:700;line-height:1.2}#mat small{display:block;font-weight:500;font-size:13px}#mat [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}#mat th button{background:none;text-align:left;min-height:44px;padding:0}
+#urun{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 30px;margin-top:22px}.ur{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;font-size:15px}.ur i{grid-column:1/-1;height:7px;border-radius:3px;margin-top:3px}
+</style>
+<section id="kir" class="band"><div class="in"><div class="bas"><div><h2 id="mB"></h2><p class="mute" id="mA"></p></div><div style="display:flex;flex-wrap:wrap;gap:8px"><select id="kirS" aria-label="Kırılım"><option value="kp">Kategori × ambalaj</option><option value="kk">Kategori × kanal</option><option value="pk">Ambalaj × kanal</option></select><select id="olc" aria-label="Ölçü"></select></div></div><div class="scroll"><table id="mat"></table></div><div id="urun"></div></div></section>
+
+<section class="band"><div class="in"><div class="bas"><div><h2 id="aB"></h2><p class="mute" id="aA"></p></div></div><div class="scroll" id="alt"></div></div></section>
+<style>
+#ek{background:var(--soft)}#ek .iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:34px 56px;align-items:start}
+.sat{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr auto;gap:12px;align-items:center;padding:7px 0;font-size:15px}.yb{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--rule)}.yb i{display:block;height:100%}
+.lj{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:14px}.lj span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+</style>
+<section id="ek" class="band"><div class="in iki" id="ekI"></div></section>
+
+<style>
+#filt{display:flex;flex-wrap:wrap;gap:10px}#filt input,#filt select{min-height:44px;font-size:16px}#ara{border:1.5px solid var(--rule);border-radius:12px;background:none;padding:0 14px;width:min(100%,260px)}
+#atlas{columns:2 460px;column-gap:52px}#atlas details{break-inside:avoid;border-top:1px solid var(--rule)}#atlas summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto 72px;gap:12px;align-items:center;min-height:58px;padding:6px 0;line-height:1.3;cursor:pointer;list-style:none}#atlas summary::-webkit-details-marker{display:none}#atlas summary b{font-weight:800}
+#atlas .d{padding:0 0 18px 40px;display:grid;gap:10px;max-width:900px}.kb{display:grid;grid-template-columns:minmax(120px,190px) 1fr 110px;gap:12px;align-items:center;font-size:15px}.kb i{display:block;height:10px;border-radius:3px;background:var(--ink);opacity:.72}
+@media(max-width:640px){#atlas{columns:1}#atlas summary{grid-template-columns:24px minmax(0,1fr) auto 66px;gap:8px}#atlas .d{padding-left:40px}.kb{grid-template-columns:100px 1fr 84px;font-size:14px}}
+</style>
+<section class="band"><div class="in"><div class="bas"><div><h2>84 göstergenin tamamı</h2><p class="mute" id="atA"></p></div><div id="filt"><input id="ara" type="search" placeholder="Gösterge ara" aria-label="Gösterge ara"><select id="grp" aria-label="Grup"></select><select id="dur2" aria-label="Durum"><option value="">Bütün durumlar</option><option value="2">Müdahale</option><option value="1">İzle</option><option value="0">Hedefte</option></select></div></div><div id="atlas"></div></div></section>
+<script src="data.js"></script><script src="kpi.js"></script><script src="app.js"></script>
+</body></html>
