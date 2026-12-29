@@ -1,0 +1,8 @@
+﻿tarih;temsilci_kodu;nokta_id;kanal;kampanya;grup;aksiyon;eski_koli;baz_koli;baz_ciro;baz_marj;son_koli;son_ciro;son_marj;ek_maliyet
+2026-12-29;T00000;AM01;Market;Yok;A;Akıllı sipariş;9;10;6000;20;16;9600;20;100
+2026-12-29;T00001;KM01;Market;Yok;K;;9;10;6000;20;12;7200;20;0
+2026-12-29;T00002;AB02;Büfe;Yok;A;Raf tamamlama;5;5;2500;22;7;3500;22;100
+2026-12-29;T00003;KB02;Büfe;Yok;K;;5;5;2550;22;8;4050;22;0
+2026-12-29;T00004;AK03;Kafe;Yok;A;Ek ziyaret;4;4;2500;25;6;3750;25;120
+2026-12-29;T00010;AM04;Market;Yok;A;Soğutucu düzeni;9;9;4500;20;11;5500;20;70
+2026-12-29;T00011;KM04;Market;Yok;K;;10;10;5000;20;11;5500;20;0
