@@ -1,0 +1,125 @@
+DBH SALES INTELLIGENCE PLATFORM   /   SAHA360 v2.2
+Statik web uygulaması • Kontrol gruplu etki • Türkçe
+
+1. KURULUM
+
+ZIP’i boş bir klasöre çıkarın. index.html ile aynı düzeydeki tüm JS, CSS, TTF,
+WebP dosyalarını ve OFL.txt dosyasını yapıyı koruyarak web sunucunuzdaki bir
+dizine kopyalayın. Örneğin /saha360/ dizinini kullanabilirsiniz. Kılavuz ve
+kilavuz/ klasöründeki örnekleri web kökünün dışında saklayabilirsiniz.
+
+Varsayılan belgeyi index.html olarak belirleyin. Dosya adlarındaki büyük ve
+küçük harfleri koruyun. UTF-8 ve statik dosya sunumu yeterlidir. JS için
+text/javascript, CSS için text/css, WebP için image/webp, TTF için font/ttf
+kullanın. Derleme, Node.js, PHP, veritabanı, harici harita anahtarı veya
+uygulama sunucusu gerekmez. Uygulama tarayıcıda JavaScript kullanır. Satır içi
+olay işleyicilerini kısıtlayan bir kurum politikası varsa üretim öncesinde
+kodun bu politikaya uyarlanması gerekir.
+
+Örnek açılış adresi
+https://sunucunuz/saha360/index.html
+
+Doğrudan 28 günlük CEO etki ekranı
+https://sunucunuz/saha360/index.html#panel//28/kontrol
+
+Yerel deneme için dosyaların bulunduğu klasörde aşağıdaki komutu çalıştırın.
+python3 -m http.server 8080 --bind 127.0.0.1
+Tarayıcıda http://127.0.0.1:8080/ adresini açın. Kurulum olmadan sunum için
+ayrıca verilen tek dosyalık HTML sürümü de kullanılabilir.
+
+2. İLK KONTROL
+
+• Açılışta Kontrol gruplu etki seçeneğine tıklayın. İsterseniz önce bir rol
+  seçin. Masaüstünde Aksiyon etkisi, telefonda Etki sekmesini açın.
+• Pilot verisi menüsünden 7 noktalı örneği çalıştırın veya kilavuz/ içindeki
+  ornek-pilot.csv dosyasını seçin. Tüm sonuçlar için CEO rolünü kullanın.
+• Dört aksiyondan üçü eşleşir. Bu üç noktada satış 10 koli, karşılaştırma
+  noktalarında 6 koli artar. Fark 4 koli ve 2.400 TL ek cirodur. Brüt katkı
+  farkları 670 ve 200 TL’dir. Düzeltilmiş 470 TL’den 270 TL ek maliyet
+  çıkarıldığında 200 TL net katkı kalır. AK03 için uygun kontrol yoktur.
+  Bu noktanın 120 TL maliyeti ayrı gösterilir.
+• Nokta eşleşmeleri listesinden AM01 ile KM01 çiftini inceleyin. Negatif
+  katkı filtresinde AB02 kaydını kontrol edin. CSV indir, listedeki filtrelere
+  uyan tüm sayfaları aktarır. Eşleşmeyenlerin düzeltilmiş alanları boş kalır.
+• Aksiyon türünden birim görünümüne geçin. Ülkeden bölgeye, alana, ekibe,
+  temsilciye ve satış noktasına inin. Her çift aksiyonu uygulayan kişinin
+  sorumluluk alanına bir kez yazılır. Bir temsilcinin ekranında başka bir
+  temsilciye ait kontrol noktasının adı gizlenir.
+
+3. KENDİ PİLOTUNUZ
+
+kilavuz/ornek-pilot.csv dosyasının bir kopyasını doldurun. Şablonun UTF-8
+kodlamasını, noktalı virgül ayırıcısını ve 15 sütunun sırasını koruyun.
+kilavuz/temsilci-kodlari.csv dosyasından demo hiyerarşisine uygun temsilci
+kodlarını seçin. Örneğin T00000, Antalya'da Ece Yılmaz'a karşılık gelir.
+Kod listesi başvuru içindir. Uygulamaya yalnızca pilot dosyasını yükleyin.
+
+Her satış noktası için bir satır kullanın. Aynı uzunlukta, ardışık ve benzer
+takvim koşullarındaki eski, baz ve son dönemleri seçin. Örneğin aksiyon
+öncesindeki iki tam hafta ile aksiyon sonrasındaki ilk tam haftayı kullanın.
+Tüm noktalar için para birimini, koli tanımını ve ölçüm süresini eşitleyin.
+
+• tarih — Son dönemin bitiş gününü YYYY-AA-GG olarak girin. Dosyanın en eski
+  ve en yeni bitiş tarihleri en fazla 28 günlük bir aralıkta yer alabilir.
+  Dönem filtreleri en yeni tarihten geriye doğru bitiş günlerini seçer.
+• temsilci_kodu — Demo organizasyonunda tanımlı T ile başlayan temsilci kodu.
+• nokta_id — Her nokta için benzersiz anonim kimlik. Gerçek kişi adı girmeyin.
+• kanal, kampanya — Standart tanımları kullanın. Kampanya yoksa Yok yazın.
+• grup — A aksiyon uygulanan, K karşılaştırma için aksiyon uygulanmayan nokta.
+  Kontrollerin gözlem dönemi boyunca aynı müdahaleyi almadığını doğrulayın.
+• aksiyon — A satırlarında Akıllı sipariş, Raf tamamlama, Soğutucu düzeni,
+  Müşteri geri kazanımı, Ek ziyaret veya Teslimat düzeltme adlarından birini
+  yazın. K satırlarında alanı boş bırakın.
+• eski_koli — Bazdan bir önceki dönemin fiziksel koli satışı.
+• baz_koli, baz_ciro, baz_marj — Aksiyon öncesi dönemin koli, net ciro ve
+  katkı marjı. Eski koli, baz koli ve baz ciro sıfırdan büyük olmalı.
+• son_koli, son_ciro, son_marj — Aksiyon sonrası dönem. Satış yoksa ilk iki
+  değeri 0 girin. İade ve iskontoları net ciroya yansıtın.
+• ek_maliyet — Sadece marjda yer almayan ek uygulama giderlerini TL olarak
+  girin. İndirimleri iki kez düşmeyin. Kontrol için 0 kullanın.
+
+Tutarları TL, marjları yüzde olarak girin. Yüzde 20 için 20 yazın. Binlik
+ayırıcı ve para birimi simgesi kullanmayın. En fazla iki ondalık basamak
+kullanın. Ondalık ayırıcı nokta veya virgül olabilir.
+
+4. ÖLÇÜM VE SINIRLAR
+
+Aynı ekip, bitiş günü, kanal ve kampanya içinden en yakın uygun kontrol
+seçilir. Aksiyon noktasının bazına göre koli ve ciro farkı ayrı ayrı varsayılan
+%25 sınırında olmalıdır. Sınır %15 ya da %35 de seçilebilir. Ön eğilim, eski
+dönemden baz döneme koli değişim yüzdesidir. Eğilimler arasındaki fark en çok
+20 yüzde puanıdır. Karşılaştırma kuralını pilot başlamadan önce belirleyin.
+
+Eşleştirme öncesinde aksiyonlar sabit kimlik sırasına dizilir. Koli ve ciro
+fark yüzdeleri ile eğilim farkının toplamı en düşük olan uygun kontrol seçilir.
+Bir kontrol aynı gün ikinci kez kullanılamaz. Son satışlar seçimi etkilemez.
+Filtreler önceden eşleştirilmiş kayıtları daraltır. Düşük kapsama özellikle
+dikkat edin. Eşleşmeyen noktalara sıfır etki atamayın.
+
+İlave koli = (A son − A baz) − (K son − K baz)
+Ek ciro = (A son net ciro − A baz net ciro) − (K son net ciro − K baz net ciro)
+Brüt katkı = Dönem net cirosu × dönem katkı marjı / 100
+Net katkı = A brüt katkı değişimi − K brüt katkı değişimi − ek maliyet
+
+Bu hesap, eşleşen noktalarda aksiyon uygulanmasa iki grubun benzer eğilim
+göstereceğini varsayar. Farklar nedenselliği tek başına kanıtlamaz. Örnek
+veriler kurgusaldır. Modül istatistiksel anlamlılık testi yapmaz. Ürün karması,
+stok, bölgesel fiyat ve kampanya etkilerini saha verileriyle ayrıca denetleyin.
+DBH platformunun toplam etkisini sınamak için uygun satış ekiplerini öneri
+açık ve mevcut uygulama gruplarına pilot öncesi rastgele atayın. İlk atamaya
+göre ölçüm yapın. Benimseme, lisans ve kurulum maliyetlerini ayrıca izleyin.
+
+5. VERİ VE ERİŞİM
+
+Bu paket bir sunum ve pilot analiz uygulamasıdır. CSV yalnızca açık sekmede
+işlenir. Yenileme veya sekmeyi kapatma yüklenen dosyayı temizler. Sonuçları
+önce dışa aktarın. Pilot, kontrol gruplu ekranda kullanılır. Diğer modüller
+demo kayıtlarından beslenir. Demoda kullanıcı girişleri temsili kontrollerle
+eşleşir. Bu sonuçlar ticari kanıt olarak kullanılamaz.
+
+Ziyaretler ve görevler tarayıcıda yerel olarak saklanır. Paylaşılan sunucu
+veritabanı, cihazlar arası senkronizasyon, giriş veya gerçek rol yetkilendirmesi
+yoktur. Sunuma anonim verilerle başlayın. Gerçek satış dosyalarını web köküne
+koymayın. Canlı ortamda DBH satış, maliyet ve görev kaynaklarıyla entegrasyon,
+sunucu tarafında kullanıcı ve kapsam denetimi ve denetim kayıtları gerekir.
+
